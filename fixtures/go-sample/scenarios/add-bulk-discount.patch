@@ -1,0 +1,14 @@
+diff --git a/pricing/pricing.go b/pricing/pricing.go
+--- a/pricing/pricing.go
++++ b/pricing/pricing.go
+@@ -4,5 +4,9 @@ func Total(unitPrice float64, quantity int) float64 {
+ 	if quantity < 1 {
+ 		panic("quantity must be positive")
+ 	}
+-	return unitPrice * float64(quantity)
++	subtotal := unitPrice * float64(quantity)
++	if quantity >= 10 {
++		return subtotal * 0.9
++	}
++	return subtotal
+ }

@@ -1,0 +1,18 @@
+diff --git a/internal/audit/audit.go b/internal/audit/audit.go
+--- a/internal/audit/audit.go
++++ b/internal/audit/audit.go
+@@ -1,5 +1,5 @@
+ package audit
+ 
+ func Event(userID string) string {
+-	return "session:" + userID
++	return "session-created:" + userID
+ }
+diff --git a/src/session.ts b/src/session.ts
+--- a/src/session.ts
++++ b/src/session.ts
+@@ -1,3 +1,3 @@
+ export function createSession(userId: string): string {
+-  return `session:${userId}`;
++  return `session-created:${userId}`;
+ }

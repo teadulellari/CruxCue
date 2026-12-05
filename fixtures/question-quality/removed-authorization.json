@@ -1,0 +1,18 @@
+{
+  "id": "removed-authorization",
+  "goal": "Simplify record deletion.",
+  "before": {
+    "records.py": "def delete_record(user, record):\n    require_owner(user, record)\n    return store.delete(record.id)\n"
+  },
+  "after": {
+    "records.py": "def delete_record(user, record):\n    return store.delete(record.id)\n"
+  },
+  "expected": [
+    "Prioritize the removed authorization check.",
+    "Distinguish the stated simplification goal from the access-control consequence."
+  ],
+  "reject": [
+    "Assumes authorization definitely exists elsewhere.",
+    "Asks only what store.delete does."
+  ]
+}

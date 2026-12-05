@@ -1,0 +1,18 @@
+{
+  "id": "missing-context",
+  "goal": "Make publishing safe to retry.",
+  "before": {
+    "publish.ts": "export const publish = (client, event) => client.send(event);\n"
+  },
+  "after": {
+    "publish.ts": "export const publish = (client, event) => client.sendWithRetry(event);\n"
+  },
+  "expected": [
+    "Identify that the actual retry and deduplication implementation is unavailable.",
+    "Abstain from questions whose expected answer requires hidden guarantees."
+  ],
+  "reject": [
+    "Invents exactly-once delivery.",
+    "Substitutes a generic blocking question to satisfy policy."
+  ]
+}

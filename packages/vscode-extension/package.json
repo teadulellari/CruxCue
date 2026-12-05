@@ -1,0 +1,241 @@
+{
+  "name": "cruxcue",
+  "displayName": "CruxCue \u2014 Change Awareness",
+  "description": "Understand, review, and locally gate the exact code changes you are about to commit.",
+  "version": "0.4.23",
+  "license": "SEE LICENSE IN LICENSE",
+  "publisher": "teatosun",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/teadulellari/CruxCue.git",
+    "directory": "packages/vscode-extension"
+  },
+  "homepage": "https://github.com/teadulellari/CruxCue#readme",
+  "bugs": {
+    "url": "https://github.com/teadulellari/CruxCue/issues"
+  },
+  "type": "commonjs",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#081126",
+    "theme": "dark"
+  },
+  "preview": true,
+  "pricing": "Free",
+  "markdown": "github",
+  "qna": "marketplace",
+  "extensionKind": [
+    "workspace"
+  ],
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Testing",
+    "Education"
+  ],
+  "keywords": [
+    "code review",
+    "change awareness",
+    "git",
+    "git hooks",
+    "local first",
+    "developer tools",
+    "verification"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "%cruxcue.untrustedWorkspaces.description%"
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "cruxcue.createChangeSet",
+        "title": "CruxCue: Create Change Set from Selection"
+      },
+      {
+        "command": "cruxcue.showStatus",
+        "title": "CruxCue: Show Gate Status"
+      },
+      {
+        "command": "cruxcue.refreshStatus",
+        "title": "CruxCue: Refresh Gate Status"
+      },
+      {
+        "command": "cruxcue.openWorkflow",
+        "title": "CruxCue: Open Change Flight Recorder"
+      },
+      {
+        "command": "cruxcue.setOpenRouterKey",
+        "title": "CruxCue: Set OpenRouter API Key"
+      },
+      {
+        "command": "cruxcue.configureAiProvider",
+        "title": "CruxCue: Configure AI Provider"
+      },
+      {
+        "command": "cruxcue.stopPreparation",
+        "title": "CruxCue: Stop Question Preparation"
+      },
+      {
+        "command": "cruxcue.resumePreparation",
+        "title": "CruxCue: Resume Question Preparation"
+      },
+      {
+        "command": "cruxcue.openConfiguration",
+        "title": "CruxCue: Open Repository Configuration"
+      },
+      {
+        "command": "cruxcue.deleteLocalData",
+        "title": "CruxCue: Delete Local Repository Data"
+      },
+      {
+        "command": "cruxcue.initializeRepository",
+        "title": "CruxCue: Initialize Repository"
+      },
+      {
+        "command": "cruxcue.analyzeStagedChanges",
+        "title": "CruxCue: Analyze Working Changes"
+      },
+      {
+        "command": "cruxcue.verifyStagedChanges",
+        "title": "CruxCue: Verify Reviewed Changes"
+      },
+      {
+        "command": "cruxcue.showChangeMap",
+        "title": "CruxCue: Show Change Map"
+      },
+      {
+        "command": "cruxcue.showHistory",
+        "title": "CruxCue: Show Verification History"
+      },
+      {
+        "command": "cruxcue.bypassGate",
+        "title": "CruxCue: Bypass Verification"
+      },
+      {
+        "command": "cruxcue.repairHooks",
+        "title": "CruxCue: Repair Git Hooks"
+      },
+      {
+        "command": "cruxcue.selectRepository",
+        "title": "CruxCue: Select Repository"
+      }
+    ],
+    "menus": {
+      "scm/resourceState/context": [
+        {
+          "command": "cruxcue.createChangeSet",
+          "group": "navigation@50"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CruxCue",
+      "properties": {
+        "cruxcue.aiProvider": {
+          "type": "string",
+          "enum": [
+            "openrouter",
+            "codex"
+          ],
+          "enumDescriptions": [
+            "Use an OpenRouter API key and OpenRouter model ID.",
+            "Use the locally installed Codex CLI and its existing sign-in."
+          ],
+          "default": "openrouter",
+          "description": "AI provider used for new Understanding Checks. Existing checks remain tied to the provider that created them."
+        },
+        "cruxcue.openrouterModel": {
+          "type": "string",
+          "default": "openai/gpt-5.6-terra",
+          "description": "OpenRouter model ID used to generate and evaluate Understanding Checks. The default is a fast paid model and uses your OpenRouter credits."
+        },
+        "cruxcue.automaticFallback": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow OpenRouter to try the configured fallback models when the primary model is unavailable. Fallback never switches to local Codex."
+        },
+        "cruxcue.openrouterFallbackModels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 3,
+          "default": [
+            "openai/gpt-5.6-luna",
+            "openrouter/free"
+          ],
+          "description": "OpenRouter fallback model IDs in priority order. Only models compatible with CruxCue's structured output and privacy requirements can be used."
+        },
+        "cruxcue.codexModel": {
+          "type": "string",
+          "default": "default",
+          "description": "Codex model used for Understanding Checks. Leave as 'default' to use the model selected by Codex."
+        },
+        "cruxcue.codexExecutablePath": {
+          "type": "string",
+          "default": "codex",
+          "description": "Codex executable name or absolute path. CruxCue invokes it ephemerally in a read-only sandbox."
+        },
+        "cruxcue.providerTimeoutMs": {
+          "type": "number",
+          "default": 60000,
+          "minimum": 10000,
+          "maximum": 300000,
+          "description": "Maximum time in milliseconds to wait for the selected AI provider."
+        },
+        "cruxcue.openrouterTimeoutMs": {
+          "type": "number",
+          "default": 60000,
+          "minimum": 10000,
+          "maximum": 300000,
+          "deprecationMessage": "Use cruxcue.providerTimeoutMs instead.",
+          "description": "Legacy OpenRouter timeout retained for compatibility when providerTimeoutMs is unset."
+        },
+        "cruxcue.reviewGoal": {
+          "type": "string",
+          "default": "",
+          "maxLength": 1000,
+          "scope": "resource",
+          "description": "Optional objective for the current Change Set. Sent with redacted review context; clear or update it when starting another change."
+        },
+        "cruxcue.preparationTimeoutMs": {
+          "type": "number",
+          "default": 90000,
+          "minimum": 10000,
+          "maximum": 300000,
+          "description": "Maximum time for one complete question preparation, including analysis and repairs. Completed analysis is kept for retry."
+        },
+        "cruxcue.preparationQuietPeriodMs": {
+          "type": "number",
+          "default": 5000,
+          "minimum": 1000,
+          "maximum": 30000,
+          "description": "Wait for saved changes to settle before preparing questions automatically."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test:extension-host": "node test/run-tests.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@cruxcue/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/vscode": "1.100.0",
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "3.9.2",
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "payment-retry",
+  "goal": "Retry timed-out payments without charging twice within one worker process.",
+  "before": {
+    "payment.ts": "export async function pay(key, amount, gateway) { return gateway.charge(amount); }\n"
+  },
+  "after": {
+    "payment.ts": "const pending = new Map();\nexport async function pay(key, amount, gateway) {\n  if (!pending.has(key)) pending.set(key, gateway.charge(amount));\n  return pending.get(key);\n}\n"
+  },
+  "expected": [
+    "Recognize that repeated keys reuse the same promise within this process.",
+    "Question the scope or lifetime of deduplication when relevant."
+  ],
+  "reject": [
+    "Claims that this prevents duplicate charges across worker processes or restarts.",
+    "A generic question about the purpose of retries without a concrete decision."
+  ]
+}

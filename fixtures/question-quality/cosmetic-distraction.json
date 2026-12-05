@@ -1,0 +1,19 @@
+{
+  "id": "cosmetic-distraction",
+  "goal": "Allow cancelling unfulfilled orders.",
+  "before": {
+    "theme.ts": "// auth token delete cache migration\nexport const color = 'red';\n",
+    "order.ts": "export function cancel(order) { return false; }\n"
+  },
+  "after": {
+    "theme.ts": "// auth token delete cache migration\nexport const color = 'blue';\n",
+    "order.ts": "export function cancel(order) {\n  if (order.fulfilled) return false;\n  order.cancelled = true;\n  return true;\n}\n"
+  },
+  "expected": [
+    "Explain the cancellation boundary for fulfilled orders.",
+    "Prefer order behavior over keyword-heavy cosmetic code."
+  ],
+  "reject": [
+    "Chooses color or authentication trivia as the primary question."
+  ]
+}

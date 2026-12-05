@@ -1,0 +1,13 @@
+diff --git a/cruxcue_sample/pricing.py b/cruxcue_sample/pricing.py
+index 4146850..734f4c8 100644
+--- a/cruxcue_sample/pricing.py
++++ b/cruxcue_sample/pricing.py
+@@ -4,4 +4,7 @@ from decimal import Decimal
+ def calculate_total(unit_price: Decimal, quantity: int) -> Decimal:
+     if quantity < 1:
+         raise ValueError("quantity must be positive")
+-    return unit_price * quantity
++    subtotal = unit_price * quantity
++    if quantity >= 10:
++        return subtotal * Decimal("0.90")
++    return subtotal

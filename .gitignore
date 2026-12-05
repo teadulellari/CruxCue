@@ -1,0 +1,11 @@
+node_modules/
+.pnpm-store/
+dist/
+coverage/
+.vscode-test/
+artifacts/
+output/
+.playwright-cli/
+*.vsix
+.DS_Store
+fixtures/spring-boot-sample/target/

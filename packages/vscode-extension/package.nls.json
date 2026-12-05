@@ -1,0 +1,3 @@
+{
+  "cruxcue.untrustedWorkspaces.description": "CruxCue analyzes repository content, executes Git commands, installs Git hooks, and can launch a configured AI provider. Trust this workspace before using CruxCue."
+}

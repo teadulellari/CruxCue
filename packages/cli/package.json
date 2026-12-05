@@ -1,0 +1,41 @@
+{
+  "name": "cruxcue",
+  "description": "Local-first change-awareness checks for code review and Git gates.",
+  "version": "0.4.23",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teadulellari/CruxCue.git",
+    "directory": "packages/cli"
+  },
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "keywords": [
+    "code-review",
+    "developer-tools",
+    "git-hooks",
+    "local-first"
+  ],
+  "bin": {
+    "cruxcue": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@cruxcue/core": "workspace:*",
+    "esbuild": "0.28.2"
+  }
+}

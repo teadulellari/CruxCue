@@ -1,0 +1,50 @@
+name: Bug report
+description: Report a reproducible CruxCue defect using sanitized details.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: Do not include credentials, proprietary source, provider prompts, or private `.git/cruxcue` state. Report vulnerabilities through GitHub Security Advisories.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: 0.4.18
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Ubuntu 24.04, VS Code 1.100, Node 22.20
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction
+      description: Provide the smallest sanitized sequence that reproduces the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include sanitized diagnostics from `cruxcue doctor` when relevant.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: I removed secrets and private repository content.
+          required: true

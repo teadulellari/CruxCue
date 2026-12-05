@@ -1,0 +1,36 @@
+{
+  "name": "cruxcue",
+  "version": "0.4.23",
+  "private": true,
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teadulellari/CruxCue.git"
+  },
+  "homepage": "https://github.com/teadulellari/CruxCue#readme",
+  "bugs": {
+    "url": "https://github.com/teadulellari/CruxCue/issues"
+  },
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "build": "tsc -p packages/core/tsconfig.json && node packages/cli/build.mjs && node packages/vscode-extension/build.mjs",
+    "typecheck": "tsc -p packages/core/tsconfig.json --noEmit && tsc -p packages/cli/tsconfig.json --noEmit && tsc -p packages/vscode-extension/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:extension-host": "npm run build && node packages/vscode-extension/test/run-tests.mjs",
+    "test:vsix-install": "npm run package:vsix && node scripts/vsix-install-smoke.mjs",
+    "test:clean-install": "npm run build && node scripts/clean-install-smoke.mjs",
+    "acceptance:provider": "npm run build && node scripts/live-provider-acceptance.mjs",
+    "check": "npm run typecheck && npm test && npm run build",
+    "package:smoke": "node scripts/package-smoke.mjs",
+    "package:cli": "npm run build && node scripts/package-cli.mjs",
+    "package:vsix": "npm run build && node scripts/package-vsix.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "26.2.0",
+    "typescript": "7.0.2",
+    "vitest": "4.1.11"
+  }
+}

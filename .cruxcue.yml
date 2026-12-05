@@ -1,0 +1,18 @@
+version: 1
+enforcement:
+  receiptTtlMinutes: 1440
+  requiredBlockingQuestions: 1
+  requireAllBlockingQuestionsPassed: true
+  requireCriticalQuestionsPassed: true
+privacy:
+  ignoredPaths:
+    - "**/target/**"
+risk:
+  highRiskPaths: []
+questions:
+  lowRisk: 0
+  mediumRisk: 1
+  highRisk: 3
+pushGate:
+  enabled: true
+  requireBranchSummaryForHighRisk: false

@@ -1,0 +1,79 @@
+name: Public beta feedback
+description: Share structured feedback from using CruxCue in a real repository.
+title: "[Beta feedback]: "
+labels:
+  - beta-feedback
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing CruxCue. Do not paste proprietary source, provider prompts, API keys, credentials, or `.git/cruxcue` private state.
+  - type: input
+    id: version
+    attributes:
+      label: CruxCue version
+      description: Run `cruxcue --version` or copy the extension version.
+      placeholder: 0.4.18
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Product surface
+      options:
+        - VS Code extension
+        - CLI
+        - Git commit or push gate
+        - More than one surface
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Provider used
+      options:
+        - Local Codex
+        - OpenRouter
+        - No provider request reached
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, VS Code version if applicable, Node version, and primary languages.
+      placeholder: macOS 15, VS Code 1.100, Node 22.20, TypeScript and Go
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What kind of change did you review?
+      description: Describe the shape and risk without including private code.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What worked or failed?
+      description: Include the workflow step, expected result, actual result, and sanitized errors.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Impact
+      options:
+        - Blocked normal work
+        - Produced an incorrect gate decision
+        - Confusing or slow but recoverable
+        - Suggestion or positive feedback
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I removed proprietary code, credentials, provider prompts, and private CruxCue state.
+          required: true

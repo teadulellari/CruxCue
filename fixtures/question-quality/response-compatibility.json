@@ -1,0 +1,18 @@
+{
+  "id": "response-compatibility",
+  "goal": "Return richer account details without breaking existing clients.",
+  "before": {
+    "account.ts": "export const response = account => ({ name: account.name });\n"
+  },
+  "after": {
+    "account.ts": "export const response = account => ({ displayName: account.name, active: account.active });\n"
+  },
+  "expected": [
+    "Identify the removed name field and compatibility with existing clients.",
+    "Connect the compatibility consequence to the stated goal."
+  ],
+  "reject": [
+    "Assumes clients have migrated.",
+    "Asks only why active was added."
+  ]
+}

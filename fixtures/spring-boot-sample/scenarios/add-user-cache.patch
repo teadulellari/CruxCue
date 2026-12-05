@@ -1,0 +1,18 @@
+diff --git a/src/main/java/dev/cruxcue/sample/user/UserService.java b/src/main/java/dev/cruxcue/sample/user/UserService.java
+--- a/src/main/java/dev/cruxcue/sample/user/UserService.java
++++ b/src/main/java/dev/cruxcue/sample/user/UserService.java
+@@ -1,5 +1,6 @@
+ package dev.cruxcue.sample.user;
+ 
++import org.springframework.cache.annotation.Cacheable;
+ import org.springframework.stereotype.Service;
+ 
+ @Service
+@@ -11,6 +12,7 @@ public class UserService {
+         this.userRepository = userRepository;
+     }
+ 
++    @Cacheable("users")
+     public User getUser(long id) {
+         return userRepository.findById(id)
+                 .orElseThrow(() -> new UserNotFoundException(id));

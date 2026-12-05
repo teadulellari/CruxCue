@@ -1,0 +1,12 @@
+{
+  "binary": {
+    "file": "assets/model.bin",
+    "baselineBase64": "AAECAwQF",
+    "changedBase64": "AAEC//79"
+  },
+  "oversized": {
+    "file": "src/generated-catalog.ts",
+    "lineCount": 20000,
+    "changedLine": 10000
+  }
+}
