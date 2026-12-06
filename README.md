@@ -22,16 +22,16 @@ projects, with deeper Java/Spring analysis. AI checks use Local Codex or OpenRou
 
 ## Install and complete your first review
 
-CruxCue is currently a public release candidate and has not yet been published
-to the VS Code Marketplace or npm. To try the extension from source:
+Install the public beta from the
+[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=teatosun.cruxcue),
+or run:
 
 ```bash
-corepack enable
-corepack prepare pnpm@11.22.0 --activate
-pnpm install --frozen-lockfile
-pnpm package:vsix
-code --install-extension ./packages/vscode-extension/cruxcue-0.4.23.vsix
+code --install-extension teatosun.cruxcue
 ```
+
+The extension includes the CLI used by its Git hooks; no separate npm
+installation is required.
 
 Then open a trusted Git workspace and:
 

@@ -52,7 +52,8 @@ the Marketplace or npm.
 4. Wait for validation, then install `teatosun.cruxcue` from its public listing
    into a clean VS Code profile. Check the README, screenshots, support links,
    and a small end-to-end review before marking publication complete.
-5. Replace the root README's unpublished notice only after the listing works.
+5. Update the README installation instructions and public beta checklist only
+   after the listing and clean-profile installation work.
 
 For later automated releases, configure Marketplace Trusted Publishing for the
 exact repository, workflow, and environment, then use a compatible `vsce` with

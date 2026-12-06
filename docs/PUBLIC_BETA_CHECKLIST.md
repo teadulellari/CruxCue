@@ -1,7 +1,7 @@
 # Public beta release checklist
 
-Status: **release code, public CI, and checksummed release artifacts pass;
-CruxCue 0.4.23 has been submitted to Marketplace and is awaiting validation**.
+Status: **CruxCue 0.4.23 is published on the VS Code Marketplace as a Preview.
+Public installation and installed-package activation checks passed on 2026-12-06.**
 
 This checklist covers the first public release. The current local suite has
 231 tests. The public repository begins with a single release snapshot.
@@ -11,7 +11,10 @@ Release evidence:
 - [Public CI on macOS, Linux, and Windows](https://github.com/teadulellari/CruxCue/actions/runs/47551247648) passed.
 - [Release artifact build](https://github.com/teadulellari/CruxCue/actions/runs/47551475935) passed.
 - [v0.4.23 artifacts](https://github.com/teadulellari/CruxCue/releases/tag/v0.4.23) download without signing in and match their SHA-256 checksums.
-- The tested VSIX was submitted by publisher `teatosun` on 2026-12-06.
+- [CruxCue on Marketplace](https://marketplace.visualstudio.com/items?itemName=teatosun.cruxcue) is public under `teatosun`; version `0.4.23` installed into a fresh VS Code profile on macOS ARM64.
+- All 16 installed package files match the checksummed release VSIX, excluding VS Code-added installation metadata.
+- The downloaded package passed the existing VS Code host smoke suite: activation, command registration, workflow opening, and repository switching.
+- The listing, license, changelog, repository, issues, and support documentation returned HTTP 200 without authentication; the icon and both screenshots loaded.
 
 ## Engineering release gate
 
@@ -48,9 +51,9 @@ Release evidence:
   Trusted Publishing; do not introduce a global Azure DevOps PAT.
 - [x] Create and push an annotated `v0.4.23` tag, wait for the artifact workflow,
   and verify every SHA-256 checksum.
-- [ ] Publish the exact tested VSIX to the VS Code Marketplace and install it
+- [x] Publish the exact tested VSIX to the VS Code Marketplace and install it
   from the public listing in a clean profile.
-- [ ] Verify the Marketplace README, screenshots, icon, license, repository,
+- [x] Verify the Marketplace README, screenshots, icon, license, repository,
   issue, support, and privacy links after publication.
 - [ ] Announce beta limitations: local enforcement, richer Java/Spring analysis,
   lexical fallback elsewhere, and provider account/credit requirements.
