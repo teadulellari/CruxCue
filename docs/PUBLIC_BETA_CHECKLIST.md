@@ -1,10 +1,17 @@
 # Public beta release checklist
 
-Status: **release code and local packaging checks pass; public-repository CI,
-release artifacts, publisher sign-in, and Marketplace publication must be verified**.
+Status: **release code, public CI, and checksummed release artifacts pass;
+CruxCue 0.4.23 has been submitted to Marketplace and is awaiting validation**.
 
 This checklist covers the first public release. The current local suite has
-231 tests. Record public workflow results without importing development history.
+231 tests. The public repository begins with a single release snapshot.
+
+Release evidence:
+
+- [Public CI on macOS, Linux, and Windows](https://github.com/teadulellari/CruxCue/actions/runs/47551247648) passed.
+- [Release artifact build](https://github.com/teadulellari/CruxCue/actions/runs/47551475935) passed.
+- [v0.4.23 artifacts](https://github.com/teadulellari/CruxCue/releases/tag/v0.4.23) download without signing in and match their SHA-256 checksums.
+- The tested VSIX was submitted by publisher `teatosun` on 2026-12-06.
 
 ## Engineering release gate
 
@@ -33,13 +40,13 @@ This checklist covers the first public release. The current local suite has
 
 ## Publication gate
 
-- [ ] Create a public repository with only the current release snapshot.
-- [ ] Pass the complete macOS/Linux/Windows CI matrix in the public repository.
-- [ ] Verify source, documentation, and versioned screenshots without signing in.
-- [ ] Create or confirm ownership of the `teatosun` Marketplace publisher. Upload
+- [x] Create a public repository with only the current release snapshot.
+- [x] Pass the complete macOS/Linux/Windows CI matrix in the public repository.
+- [x] Verify source, documentation, and versioned screenshots without signing in.
+- [x] Create or confirm ownership of the `teatosun` Marketplace publisher. Upload
   the tested VSIX manually for the first release, or configure GitHub Marketplace
   Trusted Publishing; do not introduce a global Azure DevOps PAT.
-- [ ] Create and push an annotated `v0.4.23` tag, wait for the artifact workflow,
+- [x] Create and push an annotated `v0.4.23` tag, wait for the artifact workflow,
   and verify every SHA-256 checksum.
 - [ ] Publish the exact tested VSIX to the VS Code Marketplace and install it
   from the public listing in a clean profile.
